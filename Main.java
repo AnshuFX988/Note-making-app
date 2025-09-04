@@ -30,21 +30,27 @@ public class Main {
                 System.out.println("Enter Note ");
                 note = sc.nextLine();
                 Notes.put(name , note);
+                System.out.println("Note Created Successfully");
             } else if (task ==2) {
                 System.out.println("Enter Note Name");
                 name = sc.nextLine();
-                Notes.remove(name);
+                if (Notes.containsKey(name)){
+                    Notes.remove(name);
+                    System.out.println("Note Deleted Successfully");
+                } else {
+                    System.out.println("Note Not Found!!");
+                }
             } else if (task==3) {
                 System.out.println("Enter Note Name Which U Want To Change");
                 name = sc.nextLine();
                 System.out.println("Enter Note To Change");
                 note = sc.nextLine();
                 Notes.put(name, note);
+                System.out.println("Note Updated Successfully");
             } else if(task==4) {
                 System.out.println("All Notes");
-                for (Map.Entry<String,String> entry: Notes.entrySet()){
-                    System.out.println(entry.getKey() +" : "+ entry.getValue());
-                }
+                Notes.forEach((key, value) ->System.out.println(key +" : "+ value));
+                System.out.println("All Note Printed Successfully");
             } else if (task==5) {
                 System.out.println("Enter Note Name To Search");
                 name= sc.nextLine();
